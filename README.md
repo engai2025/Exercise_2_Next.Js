@@ -1,36 +1,237 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+  ﻿ 
+## Next.js Exercise 2
+ 
+  
+  ## Developer Name: Eng Abdirahman Ai
+  
+  ***
+  
+  ## Group A
+  
+  ***
+  
+  [GitHub Link](https://github.com/engai2025/Exercise_2_Next.Js)
+  
+  ***
+  ## Code
+  ## About/ page.tsx 
+  ***
+  ```typeScript
+ 
+  
+ export const dynamic = "force-static";
 
-## Getting Started
+export default function AboutPage() {
+  return (
+    <main className="max-w-3xl mx-auto mt-10">
+      <h1 className="text-4xl font-bold">
+        About Us
+      </h1>
 
-First, run the development server:
+      <p className="mt-6">
+        Welcome to our Next.js 15 application.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+        This is static about page. 
+      </p>
+    </main>
+  );
+}
+
+
+  ```
+  ***
+ 
+## Component/counter.tsx
+  ***
+  ```typeScript
+
+import { useState } from "react";
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div className="space-y-4">
+      <h2 className="text-xl">
+        Count: {count}
+      </h2>
+
+      <button
+        onClick={() => setCount(count + 1)}
+        className="bg-blue-600 text-white px-4 py-2 rounded"
+      >
+        Increment
+      </button>
+    </div>
+  );
+}
+
 ```
+***
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+  ## Product/page.tsx 
+  ***
+  ```typeScript
+  
+type Product = {
+  id: number;
+  title: string;
+};
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+async function getProducts(): Promise<Product[]> {
+  const res = await fetch("https://dummyjson.com/products");
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+  if (!res.ok) {
+    throw new Error("Failed to fetch products");
+  }
 
-## Learn More
+  const data = await res.json();
 
-To learn more about Next.js, take a look at the following resources:
+  return data.products;
+}
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+export default async function ProductsPage() {
+  const products = await getProducts();
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+  return (
+    <main className="max-w-3xl mx-auto p-10">
+      <h1 className="text-3xl font-bold mb-6">
+        Products
+      </h1>
 
-## Deploy on Vercel
+      <ul className="space-y-3">
+        {products.slice(0, 5).map((product) => (
+          <li
+            key={product.id}
+            className="border rounded-lg p-4"
+          >
+            {product.title}
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+  ***
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+  ***
+
+  ## Streaming/page.tsx  
+  ***
+  ```typeScript
+
+ import { Suspense } from "react";
+import SlowComponent from "./SlowComponent";
+
+export default function StreamingPage() {
+  return (
+    <main className="max-w-2xl mx-auto mt-10">
+      <h1 className="text-3xl font-bold">
+        Streaming Example
+      </h1>
+
+      <Suspense
+        fallback={
+          <p className="text-blue-600 mt-5">
+            Loading...
+          </p>
+        }
+      >
+        <SlowComponent />
+      </Suspense>
+    </main>
+  );
+}
+
+  ```
+  ***
+
+## Output 1
+  
+  ***
+ 
+  ![Output The Code](/app/aboutImage.png)
+
+ 
+
+ 
+ 
+   
+ 
+  ***
+
+
+  ## Output 2
+  
+  ***
+ 
+  ![Output The Code](/app/counterImage.png)
+
+ 
+
+ 
+ 
+   
+ 
+  ***
+
+
+  ## Output 3
+  
+  ***
+ 
+  ![Output The Code](/app/streemBefore.png)
+
+ 
+
+ 
+ 
+   
+ 
+  ***
+
+
+
+  ## Output 4
+  
+  ***
+ 
+  ![Output The Code](/app/streemAfter.png)
+
+ 
+
+ 
+ 
+   
+ 
+  ***
+
+
+
+
+  
+  ***
+  
+  ## Programming Language Used
+  
+  ***
+  
+  | Programming Language | Framework | Database |
+  |:--------------------|:----------|:---------|
+  |  Next.Js |         Express  |       0 |
+  
+  ***
+  
+  ## Task
+  
+  - [x] Done
+  
+  
+
+
+
+
+
+ 
